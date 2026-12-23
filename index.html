@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e1b21">
+<meta name="description" content="Films, series en documentaires die de afgelopen 7 dagen op Netflix Nederland zijn verschenen.">
+<title>Nieuw op Netflix Nederland</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317292f'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='%23f3cd6b'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0e1b21;
+    --surface: #17292f;
+    --line: #34505a;
+    --text: #f2f6f4;
+    --muted: #a9bdc1;
+    --score: #f3cd6b;
+    --gutter: clamp(16px, 4vw, 56px);
+    font-family: "Avenir Next", Avenir, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { background: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 0 max(var(--gutter), env(safe-area-inset-right)) env(safe-area-inset-bottom) max(var(--gutter), env(safe-area-inset-left));
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  body.locked { overflow: hidden; }
+  button, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--score); outline-offset: 3px; }
+
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 2px 24px;
+    padding-top: max(20px, env(safe-area-inset-top));
+  }
+  h1 { margin: 0; font-size: 1rem; font-weight: 600; }
+  .updated { margin: 0; color: var(--muted); font-size: .875rem; }
+
+  /* De tabbladen zijn de kop van de pagina. */
+  .tabs {
+    display: flex;
+    gap: clamp(14px, 4vw, 48px);
+    margin-top: clamp(20px, 4vw, 44px);
+    border-bottom: 1px solid var(--line);
+  }
+  .tab {
+    margin: 0 0 -1px;
+    padding: 6px 0 12px;
+    min-height: 48px;
+    border: 0;
+    border-bottom: 4px solid transparent;
+    background: none;
+    color: var(--muted);
+    font-size: clamp(.9rem, 4.4vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .tab span { font-weight: 400; }
+  .tab:hover { color: var(--text); }
+  .tab[aria-selected="true"] { color: var(--text); border-color: var(--text); }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px 24px;
+    padding: 20px 0 28px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    min-height: 40px;
+    padding: 6px 15px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: none;
+    font-size: .9375rem;
+  }
+  .chip:hover:not(:disabled) { border-color: var(--muted); }
+  .chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); font-weight: 600; }
+  .chip:disabled { color: #7f979d; border-color: #22383f; cursor: default; }
+  .sort { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .9375rem; }
+  .sort select {
+    min-height: 40px;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 1rem; /* voorkomt inzoomen op iOS */
+  }
+
+  .notice {
+    margin: 20px 0 0;
+    padding: 12px 16px;
+    border-left: 4px solid var(--score);
+    background: var(--surface);
+    max-width: 80ch;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(152px, 44%), 1fr));
+    gap: 32px clamp(14px, 2vw, 26px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 900px) { .grid { grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); } }
+  .card {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+  }
+  .poster {
+    position: relative;
+    display: block;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--surface);
+  }
+  .poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .poster .blank {
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+    padding: 14px;
+    color: rgba(255, 255, 255, .2);
+    font-size: 7.5rem;
+    font-weight: 700;
+    line-height: .75;
+  }
+  .card:hover .poster { outline: 2px solid var(--text); outline-offset: 2px; }
+  .title {
+    display: block;
+    margin-top: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .meta { display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; font-size: .9375rem; }
+  .year, .genres { color: var(--muted); }
+  .score { color: var(--score); font-weight: 600; white-space: nowrap; }
+  .score small { font-size: .8125rem; font-weight: 400; }
+  .genres { display: block; margin-top: 2px; font-size: .875rem; line-height: 1.4; }
+
+  .empty { max-width: 56ch; padding: 24px 0 48px; }
+  .empty h2 { margin: 0 0 6px; font-size: 1.25rem; }
+  .empty p { margin: 0 0 16px; color: var(--muted); }
+
+  .action {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 1px solid var(--muted);
+    border-radius: 6px;
+    background: none;
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .action:hover { background: var(--text); color: var(--bg); }
+
+  dialog {
+    width: min(760px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop { background: rgba(4, 10, 13, .82); }
+  .detail { display: grid; grid-template-columns: 240px 1fr; gap: 28px; padding: 28px; }
+  .detail h2 { margin: 0 48px 6px 0; font-size: 1.625rem; line-height: 1.2; letter-spacing: -.01em; overflow-wrap: anywhere; }
+  .detail .facts { margin: 0; color: var(--muted); }
+  .detail .rating { margin: 12px 0 0; }
+  .detail .rating b { color: var(--score); font-size: 1.25rem; }
+  .detail .synopsis { margin: 16px 0; max-width: 62ch; }
+  .detail .added { margin: 0 0 22px; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--bg);
+  }
+  @media (max-width: 640px) {
+    .detail { grid-template-columns: 104px 1fr; gap: 18px; padding: 20px; }
+    .detail .body { display: contents; }
+    .detail .head { align-self: center; }
+    .detail .head h2 { margin-right: 40px; font-size: 1.25rem; }
+    .detail .rest { grid-column: 1 / -1; }
+    .detail .synopsis { margin-top: 0; }
+    .detail .blank { font-size: 4.5rem; padding: 10px; }
+  }
+
+  footer {
+    margin-top: 64px;
+    padding: 20px 0 28px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .8125rem;
+  }
+  footer p { margin: 0 0 4px; max-width: 95ch; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Nieuw op Netflix Nederland</h1>
+    <p class="updated" id="updated">Laden…</p>
+  </div>
+  <p class="notice" id="notice" role="status" hidden></p>
+  <div class="tabs" role="tablist" aria-label="Soort titel" id="tabs"></div>
+</header>
+
+<main id="panel" role="tabpanel">
+  <div class="filters" id="filters">
+    <div class="chips" id="chips" role="group" aria-label="Genre"></div>
+    <label class="sort">Sorteren
+      <select id="sort">
+        <option value="added">Nieuwste eerst</option>
+        <option value="score">Hoogste score</option>
+        <option value="year">Releasejaar</option>
+      </select>
+    </label>
+  </div>
+  <ul class="grid" id="grid"></ul>
+  <div class="empty" id="empty" hidden></div>
+</main>
+
+<footer>
+  <p>Beschikbaarheid via <a href="https://www.justwatch.com/nl" rel="noopener">JustWatch</a>. Gegevens en afbeeldingen via <a href="https://www.themoviedb.org/" rel="noopener">TMDB</a>.</p>
+  <p lang="en">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+  <p lang="en">Information courtesy of <a href="https://www.imdb.com" rel="noopener">IMDb</a> (https://www.imdb.com). Used with permission.</p>
+  <p>Deze site is niet verbonden aan Netflix.</p>
+</footer>
+
+<dialog id="dialog" aria-labelledby="detail-title">
+  <button class="close" id="close" type="button" aria-label="Sluiten">
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </button>
+  <div class="detail" id="detail"></div>
+</dialog>
+
+<script>
+(() => {
+  "use strict";
+
+  const DATA_URL = "data/netflix-nl.json";
+  const TABS = [["film", "Films"], ["serie", "Series"], ["documentaire", "Documentaires"]];
+  const GENRES = ["Horror", "Thriller", "Sciencefiction", "Avontuur", "Documentaires", "Mysteries", "Nederlands"];
+
+  // Extra veiligheidscheck: dezelfde regels als in scripts/fetch_netflix_nl.py.
+  const RULES = {
+    providerId: 8,
+    region: "NL",
+    windowDays: 7,
+    minYear: 2011,
+    scoreAbove: 6.4,
+    languages: new Set(("hi ta te ml kn bn pa ur mr gu or as si ne sa sd ks bh dv dz " +
+      "ja ko zh cn bo mn ug th vi id ms tl fil km lo my jv su").split(" ")),
+    countries: new Set(("IN PK BD LK NP BT MV JP KR KP CN HK TW MO MN " +
+      "TH VN ID MY SG PH KH LA MM BN TL").split(" ")),
+    styleInKeywords: /\b(anime|donghua|manhwa|k[\s-]?pop|j[\s-]?pop|k[\s-]?drama|korean drama|bollywood|tollywood|kollywood|mollywood)\b/i,
+    styleInTitle: /\b(k[\s-]?pop|j[\s-]?pop|k[\s-]?drama|bollywood|tollywood|kollywood)\b/i,
+    asianScript: /[\u0900-\u0dff\u0e00-\u0fff\u1000-\u109f\u1100-\u11ff\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/
+  };
+
+  const $ = id => document.getElementById(id);
+  const list = value => Array.isArray(value) ? value : [];
+  const state = { items: [], tab: "film", genre: null, sort: "added", loaded: false, baseline: null };
+
+  /* ---------- Datums (kalenderdagen in Nederlandse tijd) ---------- */
+
+  const isoDay = date => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Amsterdam" }).format(date);
+  const dayNumber = iso => /^\d{4}-\d{2}-\d{2}$/.test(iso || "") ? Date.parse(iso + "T00:00:00Z") / 864e5 : NaN;
+  const ageInDays = iso => dayNumber(isoDay(new Date())) - dayNumber(iso);
+  const longDay = iso => new Intl.DateTimeFormat("nl-NL", { dateStyle: "long", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
+  const dayAgo = days => isoDay(new Date(Date.now() - days * 864e5));
+
+  /* ---------- Filterregels ---------- */
+
+  function isAllowed(item) {
+    if (!item || typeof item !== "object") return false;
+    const age = ageInDays(item.added_at);
+    const titles = [item.title, item.original_title].map(t => String(t || ""));
+    return Boolean(item.title)
+      && TABS.some(([type]) => type === item.type)
+      && item.provider_id === RULES.providerId && item.region === RULES.region
+      && age >= 0 && age <= RULES.windowDays
+      && Number.isInteger(item.release_year) && item.release_year >= RULES.minYear
+      && list(item.genres).some(g => GENRES.includes(g))
+      && typeof item.score === "number" && Math.floor(item.score * 10 + 1e-9) / 10 > RULES.scoreAbove && item.score <= 10
+      && ["imdb", "tmdb_fallback"].includes(item.score_source)
+      && !RULES.languages.has(String(item.original_language || "").toLowerCase())
+      && !list(item.countries).some(c => RULES.countries.has(String(c).toUpperCase()))
+      && !list(item.keywords).some(k => RULES.styleInKeywords.test(k))
+      && !titles.some(t => RULES.styleInTitle.test(t) || RULES.asianScript.test(t));
+  }
+
+  /* ---------- Demo-data (verzonnen titels) ---------- */
+
+  function demoData() {
+    const make = (type, title, release_year, score, genres, days, overview, score_source = "imdb") => ({
+      type, title, release_year, score, genres, overview, score_source,
+      original_title: title, added_at: dayAgo(days), added_basis: "snapshot",
+      provider_id: 8, region: "NL", original_language: "en", countries: ["US"], keywords: [],
+      poster_path: null, imdb_id: null, score_votes: null
+    });
+    return [
+      make("film", "Het stille kanaal", 2024, 7.3, ["Thriller", "Mysteries"], 0, "Een sluiswachter ontdekt dat er elke nacht een schip passeert dat nergens geregistreerd staat."),
+      make("film", "Orbit 9", 2021, 6.8, ["Sciencefiction", "Avontuur"], 2, "De bemanning van een verlaten ruimtestation krijgt antwoord op een signaal dat ze nooit heeft verstuurd."),
+      make("film", "Onder de vloer", 2019, 6.5, ["Horror"], 5, "Een gezin verbouwt een oude boerderij en vindt een kamer die op geen enkele tekening staat.", "tmdb_fallback"),
+      make("film", "Zomer aan de Vecht", 2020, 6.9, ["Nederlands"], 3, "Drie broers verkopen het ouderlijk huis en ontdekken dat hun moeder een ander leven had."),
+      make("serie", "Noorderlicht", 2025, 8.1, ["Mysteries", "Thriller"], 1, "In een Noors vissersdorp duikt iemand op die twintig jaar geleden verdronk."),
+      make("serie", "De laatste kaart", 2022, 7.4, ["Avontuur"], 4, "Twee zussen volgen de route van hun verdwenen vader, een cartograaf met geheimen."),
+      make("documentaire", "Diep water", 2023, 7.9, ["Documentaires"], 1, "Duikers brengen een onbekend koudwaterrif in de Noordzee in kaart."),
+      make("documentaire", "Het archief", 2018, 7.1, ["Documentaires", "Mysteries"], 6, "Een onderzoeker reconstrueert een vergeten verdwijning aan de hand van politiefoto's.")
+    ];
+  }
+
+  /* ---------- Laden ---------- */
+
+  // Geeft null terug als het bestand (nog) niet bestaat; gooit bij echte fouten.
+  async function loadData() {
+    let response;
+    try {
+      response = await fetch(DATA_URL, { cache: "no-cache" });
+    } catch (error) {
+      if (location.protocol === "file:") return null;
+      throw error;
+    }
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const data = await response.json();
+    if (!Array.isArray(data.items)) throw new Error("Onverwacht dataformaat");
+    return data;
+  }
+
+  function showNotice(text) {
+    $("notice").textContent = text;
+    $("notice").hidden = !text;
+  }
+
+  async function start() {
+    state.loaded = false;
+    showNotice("");
+    $("empty").hidden = true;
+    try {
+      const data = await loadData();
+      state.items = (data ? data.items : demoData()).filter(isAllowed);
+      state.baseline = data ? data.baseline_date : null;
+      state.loaded = true;
+      if (data) {
+        const updated = new Date(data.generated_at);
+        const known = !Number.isNaN(updated.getTime());
+        $("updated").textContent = known
+          ? "Bijgewerkt op " + new Intl.DateTimeFormat("nl-NL", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Amsterdam" }).format(updated)
+          : "Tijd van bijwerken onbekend";
+        const days = known ? Math.floor((Date.now() - updated) / 864e5) : 0;
+        if (days >= 2) showNotice(`De lijst is ${days} dagen niet bijgewerkt en kan onvolledig zijn. Controleer de workflow bij Actions op GitHub.`);
+      } else {
+        $("updated").textContent = "Nog niet bijgewerkt";
+        showNotice("Dit is demo-data: de titels en scores zijn verzonnen. Start de workflow op GitHub om de echte lijst op te halen.");
+      }
+    } catch (error) {
+      console.error(error);
+      state.items = [];
+      $("updated").textContent = "Niet geladen";
+    }
+    const first = TABS.find(([type]) => state.items.some(i => i.type === type));
+    if (first && !state.items.some(i => i.type === state.tab)) state.tab = first[0];
+    render();
+  }
+
+  /* ---------- Weergave ---------- */
+
+  function el(tag, props = {}, ...children) {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(props)) {
+      if (key in node) node[key] = value; else node.setAttribute(key, value);
+    }
+    node.append(...children.filter(child => child != null));
+    return node;
+  }
+
+  const formatScore = score => score.toLocaleString("nl-NL", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const allowedGenres = item => GENRES.filter(g => list(item.genres).includes(g));
+  const BLANK_COLORS = ["#28505a", "#4b3f63", "#5a4a2f", "#2f5745", "#5b3a45"];
+
+  function poster(item, sizes) {
+    const box = el("span", { className: "poster" });
+    const blank = () => {
+      const index = [...item.title].reduce((sum, c) => sum + c.codePointAt(0), 0) % BLANK_COLORS.length;
+      box.style.background = BLANK_COLORS[index];
+      box.replaceChildren(el("span", { className: "blank", ariaHidden: "true" }, [...item.title][0].toUpperCase()));
+    };
+    if (/^\/[\w.-]+$/.test(item.poster_path || "")) {
+      const base = "https://image.tmdb.org/t/p/";
+      const img = el("img", { alt: "", loading: "lazy", decoding: "async", sizes });
+      img.addEventListener("error", blank, { once: true });
+      img.srcset = `${base}w342${item.poster_path} 342w, ${base}w500${item.poster_path} 500w`;
+      img.src = `${base}w342${item.poster_path}`;
+      box.append(img);
+    } else {
+      blank();
+    }
+    return box;
+  }
+
+  function card(item) {
+    const source = item.score_source === "imdb" ? "IMDb" : "TMDB";
+    const button = el("button", { className: "card", type: "button" },
+      poster(item, "(min-width: 900px) 220px, 45vw"),
+      el("span", { className: "title" }, item.title),
+      el("span", { className: "meta" },
+        el("span", { className: "year" }, String(item.release_year)),
+        el("span", { className: "score" }, el("small", {}, source + " "), formatScore(item.score))),
+      el("span", { className: "genres" }, allowedGenres(item).join(", ")));
+    button.setAttribute("aria-haspopup", "dialog");
+    button.addEventListener("click", () => openDetail(item));
+    return el("li", {}, button);
+  }
+
+  function openDetail(item) {
+    const imdb = item.score_source === "imdb";
+    const votes = item.score_votes ? ` (${item.score_votes.toLocaleString("nl-NL")} stemmen)` : "";
+    const link = (href, text) => el("a", { className: "action", href, target: "_blank", rel: "noopener noreferrer" }, text);
+    const synopsis = el("p", { className: "synopsis" }, item.overview || "Er is nog geen synopsis beschikbaar.");
+    if (item.overview_language === "en") synopsis.lang = "en";
+
+    $("detail").replaceChildren(
+      poster(item, "240px"),
+      el("div", { className: "body" },
+        el("div", { className: "head" },
+          el("h2", { id: "detail-title" }, item.title),
+          el("p", { className: "facts" }, `${item.release_year}, ${allowedGenres(item).join(", ")}`),
+          el("p", { className: "rating" }, el("b", {}, formatScore(item.score)),
+            imdb ? ` op IMDb${votes}` : ` op TMDB${votes}. Nog geen IMDb-score.`)),
+        el("div", { className: "rest" },
+          synopsis,
+          el("p", { className: "added" }, "Toegevoegd op " + longDay(item.added_at) +
+            (item.added_basis === "release_date" ? " (geschat op basis van de releasedatum)" : "")),
+          el("div", { className: "links" },
+            link("https://www.netflix.com/search?q=" + encodeURIComponent(item.title), "Zoek op Netflix"),
+            /^tt\d{7,}$/.test(item.imdb_id || "") ? link(`https://www.imdb.com/title/${item.imdb_id}/`, "Bekijk op IMDb") : null))));
+    $("dialog").showModal();
+    $("dialog").scrollTop = 0;
+    document.body.classList.add("locked");
+  }
+
+  function renderTabs() {
+    for (const [type, label] of TABS) {
+      const tab = $("tab-" + type);
+      const selected = type === state.tab;
+      const count = state.items.filter(i => i.type === type).length;
+      tab.replaceChildren(label, el("span", {}, state.loaded ? ` (${count})` : ""));
+      tab.setAttribute("aria-selected", selected);
+      tab.tabIndex = selected ? 0 : -1;
+    }
+    $("panel").setAttribute("aria-labelledby", "tab-" + state.tab);
+  }
+
+  function renderEmpty(inTab) {
+    const [heading, text, action, handler] = !state.loaded
+      ? ["De lijst kon niet worden geladen", "Controleer je internetverbinding en probeer het opnieuw.", "Opnieuw proberen", start]
+      : state.genre
+        ? [`Geen titels in ${state.genre}`, "Kies een ander genre of bekijk alles.", "Toon alles", () => setGenre(null)]
+        : ["Geen nieuwe titels", "De afgelopen 7 dagen is hier niets toegevoegd dat aan de filters voldoet."
+            + (ageInDays(state.baseline) <= RULES.windowDays ? ` Het bijhouden begon op ${longDay(state.baseline)}; de lijst vult zich de komende dagen.` : "")];
+    $("empty").replaceChildren(el("h2", {}, heading), el("p", {}, text));
+    if (action) {
+      const button = el("button", { className: "action", type: "button" }, action);
+      button.addEventListener("click", handler);
+      $("empty").append(button);
+    }
+    $("filters").hidden = !inTab.length;
+  }
+
+  function render() {
+    renderTabs();
+    const inTab = state.items.filter(i => i.type === state.tab);
+    if (state.genre && !inTab.some(i => i.genres.includes(state.genre))) state.genre = null;
+
+    for (const chip of $("chips").children) {
+      const genre = chip.dataset.genre || null;
+      chip.setAttribute("aria-pressed", genre === state.genre);
+      chip.disabled = genre !== null && !inTab.some(i => i.genres.includes(genre));
+    }
+
+    const byAdded = (a, b) => b.added_at.localeCompare(a.added_at);
+    const byScore = (a, b) => b.score - a.score;
+    const byYear = (a, b) => b.release_year - a.release_year;
+    const order = { added: [byAdded, byScore], score: [byScore, byAdded], year: [byYear, byScore] }[state.sort];
+    const visible = inTab
+      .filter(i => !state.genre || i.genres.includes(state.genre))
+      .sort((a, b) => order[0](a, b) || order[1](a, b) || a.title.localeCompare(b.title, "nl"));
+
+    $("grid").replaceChildren(...visible.map(card));
+    $("empty").hidden = visible.length > 0;
+    renderEmpty(inTab);
+  }
+
+  function setGenre(genre) { state.genre = genre; render(); }
+  function setTab(type) { state.tab = type; render(); }
+
+  /* ---------- Opbouw en bediening ---------- */
+
+  for (const [type] of TABS) {
+    const tab = el("button", { className: "tab", type: "button", id: "tab-" + type });
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", "panel");
+    tab.addEventListener("click", () => setTab(type));
+    $("tabs").append(tab);
+  }
+  $("tabs").addEventListener("keydown", event => {
+    const types = TABS.map(([type]) => type);
+    const index = types.indexOf(state.tab);
+    const next = { ArrowRight: (index + 1) % 3, ArrowLeft: (index + 2) % 3, Home: 0, End: 2 }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    setTab(types[next]);
+    $("tab-" + types[next]).focus();
+  });
+
+  for (const genre of [null, ...GENRES]) {
+    const chip = el("button", { className: "chip", type: "button" }, genre || "Alles");
+    chip.dataset.genre = genre || "";
+    chip.addEventListener("click", () => setGenre(genre));
+    $("chips").append(chip);
+  }
+  $("sort").value = state.sort;
+  $("sort").addEventListener("change", event => { state.sort = event.target.value; render(); });
+
+  $("close").addEventListener("click", () => $("dialog").close());
+  $("dialog").addEventListener("click", event => { if (event.target === $("dialog")) $("dialog").close(); });
+  $("dialog").addEventListener("close", () => document.body.classList.remove("locked"));
+
+  renderTabs();
+  start();
+})();
+</script>
+</body>
+</html>
