@@ -1,0 +1,105 @@
+{
+ "version": 1,
+ "generated_at": "2026-12-23T19:40:56+00:00",
+ "region": "NL",
+ "provider_id": 8,
+ "window_days": 7,
+ "baseline_date": "2026-12-23",
+ "items": [
+  {
+   "id": "movie:1827575",
+   "type": "documentaire",
+   "title": "Untold: One Giant Upset",
+   "original_title": "Untold: One Giant Upset",
+   "release_year": 2026,
+   "genres": [
+    "Documentaires"
+   ],
+   "overview": "The story of the greatest upset in Super Bowl history as the New York Giants defeated the undefeated New England Patriots in Super Bowl XLII.",
+   "overview_language": "en",
+   "poster_path": "/3R0iPW2KjkkIP4YGA1ELO9Df5T2.jpg",
+   "imdb_id": "tt51227859",
+   "added_at": "2026-12-21",
+   "added_basis": "release_date",
+   "provider_id": 8,
+   "region": "NL",
+   "original_language": "en",
+   "countries": [
+    "US"
+   ],
+   "is_animation": false,
+   "keywords": [],
+   "score": 7.4,
+   "score_source": "imdb",
+   "score_votes": 85
+  },
+  {
+   "id": "tv:330808",
+   "type": "documentaire",
+   "title": "Beyond Society",
+   "original_title": "Más allá de la sociedad",
+   "release_year": 2026,
+   "genres": [
+    "Documentaires"
+   ],
+   "overview": "Het verhaal van vlucht 571 eindigde niet op de dag dat de overlevenden uit de Andes werden gered. Voor hen, en voor de families van degenen die niet terugkeerden, moest het moeilijkste deel nog beginnen. Terwijl er onder de direct betrokkenen een stilte heerste, probeerde de rest van de wereld te begrijpen wat er was gebeurd via boeken, films en documentaires. Maar hoe bouw je een leven weer op na zo'n tragedie?",
+   "overview_language": "nl",
+   "poster_path": "/mI0LygMjn0ke4tZi3kpgJiqaxGW.jpg",
+   "imdb_id": "tt43659288",
+   "added_at": "2026-12-18",
+   "added_basis": "release_date",
+   "provider_id": 8,
+   "region": "NL",
+   "original_language": "es",
+   "countries": [
+    "ES"
+   ],
+   "is_animation": false,
+   "keywords": [
+    "1970s",
+    "based on true story",
+    "miniseries",
+    "andes mountains",
+    "companion piece",
+    "plane crash",
+    "cannibalism"
+   ],
+   "score": 7.2,
+   "score_source": "imdb",
+   "score_votes": 219
+  },
+  {
+   "id": "tv:320759",
+   "type": "serie",
+   "title": "Hide and See!",
+   "original_title": "Sonra Gözler Görür",
+   "release_year": 2026,
+   "genres": [
+    "Mysteries"
+   ],
+   "overview": "Het verhaal volgt een bekende journalist die na jaren afwezigheid terugkeert naar zijn geboorteplaats Yenibelde om onderzoek te doen naar de mysterieuze dood van een jonge vrouw.",
+   "overview_language": "nl",
+   "poster_path": "/k9SMusl7aw4yLe4n4s58c9pYmTO.jpg",
+   "imdb_id": "tt39973316",
+   "added_at": "2026-12-17",
+   "added_basis": "release_date",
+   "provider_id": 8,
+   "region": "NL",
+   "original_language": "tr",
+   "countries": [
+    "TR"
+   ],
+   "is_animation": false,
+   "keywords": [
+    "based on novel or book",
+    "journalism",
+    "slow burn",
+    "suspenseful",
+    "keeping secrets"
+   ],
+   "score": 6.8,
+   "score_source": "imdb",
+   "score_votes": 681
+  }
+ ]
+}
