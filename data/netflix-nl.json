@@ -1,11 +1,52 @@
 {
  "version": 1,
- "generated_at": "2026-12-23T19:47:53+00:00",
+ "generated_at": "2026-12-24T17:14:27+00:00",
  "region": "NL",
  "provider_id": 8,
  "window_days": 7,
  "baseline_date": "2026-12-23",
  "items": [
+  {
+   "id": "movie:1457866",
+   "type": "film",
+   "title": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
+   "original_title": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
+   "release_year": 2026,
+   "genres": [
+    "Thriller"
+   ],
+   "overview": "Acht jaar na de gebeurtenissen van Once Upon a Time in... Hollywood keert Cliff Booth terug naar een veranderend Los Angeles. Nu werkzaam als fixer in de schaduw van het Hollywood-studiostelsel, raakt Cliff verstrikt in een gevaarlijk web van geheimen, misdaden en verraad dat alles op de proef zal stellen wat hij weet over loyaliteit en overleven.",
+   "overview_language": "nl",
+   "poster_path": "/38i9n8VHaNbNYUMpjQFocObvQeP.jpg",
+   "imdb_id": "tt36408401",
+   "added_at": "2026-12-24",
+   "added_basis": "snapshot",
+   "provider_id": 8,
+   "region": "NL",
+   "original_language": "en",
+   "countries": [
+    "US"
+   ],
+   "is_animation": false,
+   "keywords": [
+    "1970s",
+    "dark comedy",
+    "sequel",
+    "film noir",
+    "hollywood",
+    "los angeles, california",
+    "period drama",
+    "dramedy",
+    "fixer",
+    "irreverent",
+    "offbeat",
+    "witty",
+    "crime"
+   ],
+   "score": 7.7,
+   "score_source": "imdb",
+   "score_votes": 8954
+  },
   {
    "id": "movie:1827575",
    "type": "documentaire",
@@ -29,9 +70,9 @@
    ],
    "is_animation": false,
    "keywords": [],
-   "score": 7.4,
+   "score": 7.5,
    "score_source": "imdb",
-   "score_votes": 85
+   "score_votes": 115
   },
   {
    "id": "tv:330808",
@@ -64,9 +105,9 @@
     "plane crash",
     "cannibalism"
    ],
-   "score": 7.2,
+   "score": 7.1,
    "score_source": "imdb",
-   "score_votes": 219
+   "score_votes": 237
   },
   {
    "id": "tv:320759",
@@ -99,7 +140,7 @@
    ],
    "score": 6.8,
    "score_source": "imdb",
-   "score_votes": 681
+   "score_votes": 747
   }
  ]
 }
