@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-25T17:14:05+00:00",
+ "generated_at": "2026-12-26T16:18:55+00:00",
  "region": "NL",
  "provider_id": 8,
  "window_days": 7,
@@ -31,42 +31,7 @@
    "keywords": [],
    "score": 7.5,
    "score_source": "imdb",
-   "score_votes": 144
-  },
-  {
-   "id": "tv:330808",
-   "type": "documentaire",
-   "title": "Beyond Society",
-   "original_title": "Más allá de la sociedad",
-   "release_year": 2026,
-   "genres": [
-    "Documentaires"
-   ],
-   "overview": "Het verhaal van vlucht 571 eindigde niet op de dag dat de overlevenden uit de Andes werden gered. Voor hen, en voor de families van degenen die niet terugkeerden, moest het moeilijkste deel nog beginnen. Terwijl er onder de direct betrokkenen een stilte heerste, probeerde de rest van de wereld te begrijpen wat er was gebeurd via boeken, films en documentaires. Maar hoe bouw je een leven weer op na zo'n tragedie?",
-   "overview_language": "nl",
-   "poster_path": "/mI0LygMjn0ke4tZi3kpgJiqaxGW.jpg",
-   "imdb_id": "tt43659288",
-   "added_at": "2026-12-18",
-   "added_basis": "release_date",
-   "provider_id": 8,
-   "region": "NL",
-   "original_language": "es",
-   "countries": [
-    "ES"
-   ],
-   "is_animation": false,
-   "keywords": [
-    "1970s",
-    "based on true story",
-    "miniseries",
-    "andes mountains",
-    "companion piece",
-    "plane crash",
-    "cannibalism"
-   ],
-   "score": 7.2,
-   "score_source": "imdb",
-   "score_votes": 271
+   "score_votes": 201
   }
  ]
 }
