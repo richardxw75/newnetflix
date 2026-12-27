@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0e1b21">
-<meta name="description" content="Films, series en documentaires die de afgelopen 7 dagen op Netflix Nederland zijn verschenen.">
+<meta name="description" content="Tijdlijn van films, series en documentaires die nieuw zijn op Netflix Nederland.">
 <title>Nieuw op Netflix Nederland</title>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Netflix NL">
@@ -160,6 +160,25 @@
   .score small { font-size: .8125rem; font-weight: 400; }
   .genres { display: block; margin-top: 2px; font-size: .875rem; line-height: 1.4; }
 
+  /* Tijdlijn: per dag een punt op de lijn. */
+  .day { position: relative; padding: 0 0 44px clamp(20px, 3vw, 34px); border-left: 2px solid var(--line); }
+  .day:last-child { padding-bottom: 0; }
+  .day::before {
+    content: "";
+    position: absolute;
+    left: -8px;
+    top: 7px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--score);
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+  .day h2 { margin: 0 0 18px; font-size: 1.25rem; line-height: 1.4; }
+  .day h2::first-letter { text-transform: uppercase; }
+  .added-on, .gone { display: block; margin-top: 2px; color: var(--muted); font-size: .875rem; line-height: 1.4; }
+  .gone { color: var(--text); }
+
   .empty { max-width: 56ch; padding: 24px 0 48px; }
   .empty h2 { margin: 0 0 6px; font-size: 1.25rem; }
   .empty p { margin: 0 0 16px; color: var(--muted); }
@@ -257,7 +276,7 @@
       </select>
     </label>
   </div>
-  <ul class="grid" id="grid"></ul>
+  <div id="grid"></div>
   <div class="empty" id="empty" hidden></div>
 </main>
 
@@ -287,9 +306,8 @@
   const RULES = {
     providerId: 8,
     region: "NL",
-    windowDays: 7,
     minYear: 2011,
-    scoreAbove: 6.4,
+    scoreAbove: 5.9,
     languages: new Set(("hi ta te ml kn bn pa ur mr gu or as si ne sa sd ks bh dv dz " +
       "ja ko zh cn bo mn ug th vi id ms tl fil km lo my jv su").split(" ")),
     countries: new Set(("IN PK BD LK NP BT MV JP KR KP CN HK TW MO MN " +
@@ -309,6 +327,12 @@
   const dayNumber = iso => /^\d{4}-\d{2}-\d{2}$/.test(iso || "") ? Date.parse(iso + "T00:00:00Z") / 864e5 : NaN;
   const ageInDays = iso => dayNumber(isoDay(new Date())) - dayNumber(iso);
   const longDay = iso => new Intl.DateTimeFormat("nl-NL", { dateStyle: "long", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
+  const shortDay = iso => new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
+  function dayHeading(iso) {
+    const day = new Intl.DateTimeFormat("nl-NL", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
+    const prefix = { 0: "Vandaag, ", 1: "Gisteren, " }[ageInDays(iso)] || "";
+    return prefix + day;
+  }
   const dayAgo = days => isoDay(new Date(Date.now() - days * 864e5));
 
   /* ---------- Filterregels ---------- */
@@ -320,7 +344,7 @@
     return Boolean(item.title)
       && TABS.some(([type]) => type === item.type)
       && item.provider_id === RULES.providerId && item.region === RULES.region
-      && age >= 0 && age <= RULES.windowDays
+      && age >= 0
       && Number.isInteger(item.release_year) && item.release_year >= RULES.minYear
       && list(item.genres).some(g => GENRES.includes(g))
       && typeof item.score === "number" && Math.floor(item.score * 10 + 1e-9) / 10 > RULES.scoreAbove && item.score <= 10
@@ -343,12 +367,12 @@
     return [
       make("film", "Het stille kanaal", 2024, 7.3, ["Thriller", "Mysteries"], 0, "Een sluiswachter ontdekt dat er elke nacht een schip passeert dat nergens geregistreerd staat."),
       make("film", "Orbit 9", 2021, 6.8, ["Sciencefiction", "Avontuur"], 2, "De bemanning van een verlaten ruimtestation krijgt antwoord op een signaal dat ze nooit heeft verstuurd."),
-      make("film", "Onder de vloer", 2019, 6.5, ["Horror"], 5, "Een gezin verbouwt een oude boerderij en vindt een kamer die op geen enkele tekening staat.", "tmdb_fallback"),
-      make("film", "Zomer aan de Vecht", 2020, 6.9, ["Nederlands"], 3, "Drie broers verkopen het ouderlijk huis en ontdekken dat hun moeder een ander leven had."),
+      make("film", "Onder de vloer", 2019, 6.5, ["Horror"], 2, "Een gezin verbouwt een oude boerderij en vindt een kamer die op geen enkele tekening staat.", "tmdb_fallback"),
+      make("film", "Zomer aan de Vecht", 2020, 6.9, ["Nederlands"], 12, "Drie broers verkopen het ouderlijk huis en ontdekken dat hun moeder een ander leven had."),
       make("serie", "Noorderlicht", 2025, 8.1, ["Mysteries", "Thriller"], 1, "In een Noors vissersdorp duikt iemand op die twintig jaar geleden verdronk."),
-      make("serie", "De laatste kaart", 2022, 7.4, ["Avontuur"], 4, "Twee zussen volgen de route van hun verdwenen vader, een cartograaf met geheimen."),
+      make("serie", "De laatste kaart", 2022, 7.4, ["Avontuur"], 16, "Twee zussen volgen de route van hun verdwenen vader, een cartograaf met geheimen."),
       make("documentaire", "Diep water", 2023, 7.9, ["Documentaires"], 1, "Duikers brengen een onbekend koudwaterrif in de Noordzee in kaart."),
-      make("documentaire", "Het archief", 2018, 7.1, ["Documentaires", "Mysteries"], 6, "Een onderzoeker reconstrueert een vergeten verdwijning aan de hand van politiefoto's.")
+      make("documentaire", "Het archief", 2018, 7.1, ["Documentaires", "Mysteries"], 40, "Een onderzoeker reconstrueert een vergeten verdwijning aan de hand van politiefoto's.")
     ];
   }
 
@@ -441,7 +465,7 @@
     return box;
   }
 
-  function card(item) {
+  function card(item, showDate) {
     const source = item.score_source === "imdb" ? "IMDb" : "TMDB";
     const button = el("button", { className: "card", type: "button" },
       poster(item, "(min-width: 900px) 220px, 45vw"),
@@ -449,7 +473,9 @@
       el("span", { className: "meta" },
         el("span", { className: "year" }, String(item.release_year)),
         el("span", { className: "score" }, el("small", {}, source + " "), formatScore(item.score))),
-      el("span", { className: "genres" }, allowedGenres(item).join(", ")));
+      el("span", { className: "genres" }, allowedGenres(item).join(", ")),
+      showDate ? el("span", { className: "added-on" }, "Toegevoegd " + shortDay(item.added_at)) : null,
+      item.available === false ? el("span", { className: "gone" }, "Niet meer op Netflix") : null);
     button.setAttribute("aria-haspopup", "dialog");
     button.addEventListener("click", () => openDetail(item));
     return el("li", {}, button);
@@ -475,7 +501,9 @@
           el("p", { className: "added" }, "Toegevoegd op " + longDay(item.added_at) +
             (item.added_basis === "release_date" ? " (geschat op basis van de releasedatum)" : "")),
           el("div", { className: "links" },
-            link("https://www.netflix.com/search?q=" + encodeURIComponent(item.title), "Zoek op Netflix"),
+            item.available === false
+              ? el("span", { className: "gone" }, "Niet meer op Netflix")
+              : link("https://www.netflix.com/search?q=" + encodeURIComponent(item.title), "Zoek op Netflix"),
             /^tt\d{7,}$/.test(item.imdb_id || "") ? link(`https://www.imdb.com/title/${item.imdb_id}/`, "Bekijk op IMDb") : null))));
     $("dialog").showModal();
     $("dialog").scrollTop = 0;
@@ -499,8 +527,8 @@
       ? ["De lijst kon niet worden geladen", "Controleer je internetverbinding en probeer het opnieuw.", "Opnieuw proberen", start]
       : state.genre
         ? [`Geen titels in ${state.genre}`, "Kies een ander genre of bekijk alles.", "Toon alles", () => setGenre(null)]
-        : ["Geen nieuwe titels", "De afgelopen 7 dagen is hier niets toegevoegd dat aan de filters voldoet."
-            + (ageInDays(state.baseline) <= RULES.windowDays ? ` Het bijhouden begon op ${longDay(state.baseline)}; de lijst vult zich de komende dagen.` : "")];
+        : ["Geen nieuwe titels", "Er is hier nog niets toegevoegd dat aan de filters voldoet."
+            + (ageInDays(state.baseline) <= 7 ? ` Het bijhouden begon op ${longDay(state.baseline)}; de lijst vult zich de komende dagen.` : "")];
     $("empty").replaceChildren(el("h2", {}, heading), el("p", {}, text));
     if (action) {
       const button = el("button", { className: "action", type: "button" }, action);
@@ -529,7 +557,20 @@
       .filter(i => !state.genre || i.genres.includes(state.genre))
       .sort((a, b) => order[0](a, b) || order[1](a, b) || a.title.localeCompare(b.title, "nl"));
 
-    $("grid").replaceChildren(...visible.map(card));
+    const grid = (items, showDate) => el("ul", { className: "grid" }, ...items.map(i => card(i, showDate)));
+    if (state.sort === "added") {
+      const days = new Map();
+      for (const item of visible) {
+        if (!days.has(item.added_at)) days.set(item.added_at, []);
+        days.get(item.added_at).push(item);
+      }
+      $("grid").replaceChildren(...[...days].map(([day, items]) =>
+        el("section", { className: "day" },
+          el("h2", {}, el("time", { dateTime: day }, dayHeading(day))),
+          grid(items, false))));
+    } else {
+      $("grid").replaceChildren(...(visible.length ? [grid(visible, true)] : []));
+    }
     $("empty").hidden = visible.length > 0;
     renderEmpty(inTab);
   }
