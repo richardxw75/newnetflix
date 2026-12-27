@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Haalt nieuw toegevoegde Netflix Nederland-titels op en schrijft data/netflix-nl.json.
 
+Titels blijven in dat bestand staan, ook als ze langer dan 7 dagen geleden zijn toegevoegd.
+
 Alleen standaardbibliotheek; geen pip install nodig (Python 3.10+).
 
 Omgevingsvariabelen:
@@ -41,6 +43,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_FILE = ROOT / "data" / "netflix-nl.json"
 SEEN_FILE = ROOT / "data" / "seen-titles.json"
+ARCHIVE_VERSION = 2  # vanaf versie 2 blijven oudere titels in OUTPUT_FILE staan
 
 TMDB_BASE = "https://api.themoviedb.org/3"
 OMDB_BASE = "https://www.omdbapi.com/"
@@ -48,9 +51,9 @@ IMDB_RATINGS_URL = "https://datasets.imdbws.com/title.ratings.tsv.gz"
 
 PROVIDER_ID = 8  # Netflix
 REGION = "NL"
-WINDOW_DAYS = 7
+WINDOW_DAYS = 7  # zo lang worden details en score van een nieuwe titel ververst
 MIN_YEAR = 2011  # strikt nieuwer dan 2010
-SCORE_LIMIT = Decimal("6.4")  # score moet strikt hoger zijn
+SCORE_LIMIT = Decimal("5.9")  # score moet strikt hoger zijn
 TMDB_MIN_VOTES = 20  # een TMDB-score op een handvol stemmen zegt niets
 MISSING_GRACE_DAYS = 30  # pas na zoveel dagen afwezigheid telt terugkeer als nieuw
 MIN_CATALOGUE_RATIO = 0.7  # kleinere catalogus dan dit = vermoedelijk API-storing
@@ -137,7 +140,7 @@ def parse_day(value) -> date | None:
 
 
 def parse_score(value) -> Decimal | None:
-    """Score op één decimaal, naar beneden afgekapt, zodat 6,49 nooit 6,5 wordt."""
+    """Score op één decimaal, naar beneden afgekapt, zodat 5,99 nooit 6,0 wordt."""
     try:
         score = Decimal(str(value))
     except InvalidOperation:
@@ -172,8 +175,8 @@ def rejection_reasons(item: dict, today: date) -> list[str]:
         reasons.append("niet op Netflix NL")
 
     added = parse_day(item.get("added_at"))
-    if added is None or not 0 <= (today - added).days <= WINDOW_DAYS:
-        reasons.append("niet in de afgelopen 7 dagen toegevoegd")
+    if added is None or added > today:
+        reasons.append("toevoegdatum")
 
     year = item.get("release_year")
     if not isinstance(year, int) or year < MIN_YEAR:
@@ -530,6 +533,36 @@ def read_seen() -> dict | None:
     )
 
 
+def read_archive() -> tuple[list[dict], bool]:
+    """Eerder gepubliceerde titels, en of dat archief compleet is.
+
+    Bij een ontbrekend bestand of een oude versie is het niet compleet; dan worden
+    alle titels met een bekende toevoegdatum opnieuw opgehaald.
+    """
+    if not OUTPUT_FILE.exists():
+        return [], False
+    try:
+        data = json.loads(OUTPUT_FILE.read_text(encoding="utf-8"))
+        items = data["items"]
+        if isinstance(items, list) and all(isinstance(i, dict) and i.get("id") for i in items):
+            return items, data.get("version") == ARCHIVE_VERSION
+    except (ValueError, KeyError, TypeError):
+        pass
+    raise FetchError(
+        f"{OUTPUT_FILE.name} is beschadigd. Zet een eerdere versie terug via git, of "
+        "verwijder het bestand om het opnieuw op te bouwen."
+    )
+
+
+def merge_archive(
+    archive: list[dict], accepted: list[dict], evaluated: set[str], catalogue, today: date
+) -> list[dict]:
+    """Voegt eerder gepubliceerde titels toe die vandaag niet opnieuw zijn beoordeeld."""
+    kept = [i for i in archive if i["id"] not in evaluated and not rejection_reasons(i, today)]
+    merged = [{**i, "available": i["id"] in catalogue} for i in accepted + kept]
+    return sorted(merged, key=lambda i: (i["added_at"], i["score"]), reverse=True)
+
+
 def write_json(path: Path, data: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(".tmp")
@@ -542,6 +575,7 @@ def write_json(path: Path, data: dict) -> None:
 def run(tmdb: Tmdb, omdb_key: str, allow_fallback: bool, now: datetime) -> dict:
     today = now.astimezone(ZoneInfo("Europe/Amsterdam")).date()
     state = read_seen()
+    archive, complete = read_archive()
 
     log("Catalogus ophalen")
     catalogue = fetch_catalogue(tmdb, today)
@@ -553,7 +587,9 @@ def run(tmdb: Tmdb, omdb_key: str, allow_fallback: bool, now: datetime) -> dict:
     recent = {
         key: added
         for key, added in state["titles"].items()
-        if key in catalogue and added and (today - date.fromisoformat(added)).days <= WINDOW_DAYS
+        if key in catalogue
+        and added
+        and (not complete or (today - date.fromisoformat(added)).days <= WINDOW_DAYS)
     }
     log(f"Details ophalen van {len(recent)} recente titels")
     items, failures = [], 0
@@ -578,32 +614,36 @@ def run(tmdb: Tmdb, omdb_key: str, allow_fallback: bool, now: datetime) -> dict:
     to_score = [i for i in items if set(rejection_reasons(i, today)) <= pending]
     score_items(to_score, omdb_key, allow_fallback)
 
-    accepted, rejected = [], {}
+    accepted, rejected, evaluated = [], {}, set()
     for item in items:
         item.pop("_tmdb_score", None)
         item.pop("_tmdb_votes", None)
         reasons = rejection_reasons(item, today)
+        # Geen score gevonden (bijvoorbeeld door een storing)? Dan telt een eerdere versie nog.
+        if item["score"] is not None or not set(reasons) <= pending:
+            evaluated.add(item["id"])
         if reasons:
             rejected[reasons[0]] = rejected.get(reasons[0], 0) + 1
         else:
             accepted.append(item)
-    accepted.sort(key=lambda i: (i["added_at"], i["score"]), reverse=True)
+    published = merge_archive(archive, accepted, evaluated, catalogue, today)
 
     log(f"{len(accepted)} titels voldoen; geweigerd op eerste reden: {rejected or 'geen'}")
+    log(f"{len(published)} titels in de tijdlijn")
     write_json(
         OUTPUT_FILE,
         {
-            "version": 1,
+            "version": ARCHIVE_VERSION,
             "generated_at": now.astimezone(timezone.utc).isoformat(timespec="seconds"),
             "region": REGION,
             "provider_id": PROVIDER_ID,
             "window_days": WINDOW_DAYS,
             "baseline_date": state["baseline_date"],
-            "items": accepted,
+            "items": published,
         },
     )
     write_json(SEEN_FILE, state)
-    return {"accepted": accepted, "rejected": rejected}
+    return {"accepted": published, "rejected": rejected}
 
 
 def self_check() -> None:
@@ -613,7 +653,7 @@ def self_check() -> None:
         "provider_id": 8, "region": "NL", "added_at": "2026-01-15", "release_year": 2011,
         "genres": ["Thriller"], "original_language": "en", "countries": ["US"],
         "keywords": [], "title": "Test", "original_title": "Test",
-        "score": 6.5, "score_source": "imdb",
+        "score": 6.0, "score_source": "imdb",
     }
 
     def expect(expected: str | None, **changes) -> None:
@@ -623,22 +663,21 @@ def self_check() -> None:
 
     # Grenzen die nog net mogen
     expect(None)
-    expect(None, added_at="2026-01-08")
+    expect(None, added_at="2025-06-01")
     expect(None, score_source="tmdb_fallback")
     expect(None, genres=["Drama", "Horror"])
     expect(None, title="Anime nere", original_language="it", countries=["IT"])
     # Platform, datum, jaar, genre
     expect("niet op Netflix NL", provider_id=337)
     expect("niet op Netflix NL", region="BE")
-    expect("niet in de afgelopen 7 dagen toegevoegd", added_at="2026-01-07")
-    expect("niet in de afgelopen 7 dagen toegevoegd", added_at="2026-01-16")
-    expect("niet in de afgelopen 7 dagen toegevoegd", added_at=None)
+    expect("toevoegdatum", added_at="2026-01-16")
+    expect("toevoegdatum", added_at=None)
     expect("releasejaar", release_year=2010)
     expect("releasejaar", release_year=None)
     expect("genre", genres=["Drama"])
     expect("genre", genres=[])
     # Score
-    for score in (6.4, 6.49, 0, None, "N/A", float("nan"), 11):
+    for score in (5.9, 5.99, 0, None, "N/A", float("nan"), 11):
         expect("score", score=score)
     expect("scorebron", score_source=None)
     # Bollywood, anime, K-pop en overige Aziatische producties
@@ -663,7 +702,7 @@ def self_check() -> None:
 
     # Nederlandse films
     expect(None, genres=["Nederlands"], original_language="nl", countries=["NL"])
-    expect("score", genres=["Nederlands"], original_language="nl", countries=["NL"], score=6.4)
+    expect("score", genres=["Nederlands"], original_language="nl", countries=["NL"], score=5.9)
     assert is_dutch_film("film", "nl", {"NL", "BE"})
     assert is_dutch_film("film", "nl", set())
     assert not is_dutch_film("film", "nl", {"BE"})
@@ -681,6 +720,14 @@ def self_check() -> None:
         item = {"_tmdb_score": 8.1, "_tmdb_votes": votes}
         apply_score(item, None, allowed)
         assert "score" not in item
+
+    # Archief: oude titels blijven, opnieuw beoordeelde titels worden vervangen
+    old = [{**good, "id": f"movie:{n}", "added_at": "2025-12-01"} for n in (1, 2, 3)]
+    new = [{**good, "id": "movie:4"}]
+    merged = merge_archive(old, new, {"movie:3", "movie:4"}, {"movie:1", "movie:4"}, today)
+    assert [(i["id"], i["available"]) for i in merged] == [
+        ("movie:4", True), ("movie:1", True), ("movie:2", False)
+    ]
 
     # Snapshot: nulmeting, nieuwe titel, korte en lange afwezigheid, lang gat
     s1 = update_seen(None, {"movie:1": "2015-01-01", "movie:2": "2026-01-12"}, today)
