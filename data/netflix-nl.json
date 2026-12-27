@@ -1,6 +1,6 @@
 {
- "version": 1,
- "generated_at": "2026-12-26T16:18:55+00:00",
+ "version": 2,
+ "generated_at": "2026-12-27T14:30:06+00:00",
  "region": "NL",
  "provider_id": 8,
  "window_days": 7,
@@ -29,9 +29,121 @@
    ],
    "is_animation": false,
    "keywords": [],
-   "score": 7.5,
+   "score": 7.6,
    "score_source": "imdb",
-   "score_votes": 201
+   "score_votes": 220,
+   "available": true
+  },
+  {
+   "id": "tv:330808",
+   "type": "documentaire",
+   "title": "Beyond Society",
+   "original_title": "Más allá de la sociedad",
+   "release_year": 2026,
+   "genres": [
+    "Documentaires"
+   ],
+   "overview": "Het verhaal van vlucht 571 eindigde niet op de dag dat de overlevenden uit de Andes werden gered. Voor hen, en voor de families van degenen die niet terugkeerden, moest het moeilijkste deel nog beginnen. Terwijl er onder de direct betrokkenen een stilte heerste, probeerde de rest van de wereld te begrijpen wat er was gebeurd via boeken, films en documentaires. Maar hoe bouw je een leven weer op na zo'n tragedie?",
+   "overview_language": "nl",
+   "poster_path": "/mI0LygMjn0ke4tZi3kpgJiqaxGW.jpg",
+   "imdb_id": "tt43659288",
+   "added_at": "2026-12-18",
+   "added_basis": "release_date",
+   "provider_id": 8,
+   "region": "NL",
+   "original_language": "es",
+   "countries": [
+    "ES"
+   ],
+   "is_animation": false,
+   "keywords": [
+    "1970s",
+    "based on true story",
+    "miniseries",
+    "andes mountains",
+    "companion piece",
+    "plane crash",
+    "cannibalism"
+   ],
+   "score": 7.2,
+   "score_source": "imdb",
+   "score_votes": 311,
+   "available": true
+  },
+  {
+   "id": "tv:320759",
+   "type": "serie",
+   "title": "Hide and See!",
+   "original_title": "Sonra Gözler Görür",
+   "release_year": 2026,
+   "genres": [
+    "Mysteries"
+   ],
+   "overview": "Het verhaal volgt een bekende journalist die na jaren afwezigheid terugkeert naar zijn geboorteplaats Yenibelde om onderzoek te doen naar de mysterieuze dood van een jonge vrouw.",
+   "overview_language": "nl",
+   "poster_path": "/k9SMusl7aw4yLe4n4s58c9pYmTO.jpg",
+   "imdb_id": "tt39973316",
+   "added_at": "2026-12-17",
+   "added_basis": "release_date",
+   "provider_id": 8,
+   "region": "NL",
+   "original_language": "tr",
+   "countries": [
+    "TR"
+   ],
+   "is_animation": false,
+   "keywords": [
+    "based on novel or book",
+    "journalism",
+    "slow burn",
+    "suspenseful",
+    "keeping secrets"
+   ],
+   "score": 6.8,
+   "score_source": "imdb",
+   "score_votes": 1098,
+   "available": true
+  },
+  {
+   "id": "movie:1831555",
+   "type": "documentaire",
+   "title": "A Deadly Affair: The Pamela Smart Story",
+   "original_title": "A Deadly Affair: The Pamela Smart Story",
+   "release_year": 2026,
+   "genres": [
+    "Documentaires"
+   ],
+   "overview": "When Pamela Smart's husband is murdered, her relationship with a teenage student becomes central to a case that grips the nation.",
+   "overview_language": "en",
+   "poster_path": "/4m2ZAKU3FBRHVjsjnDhZPF9FSZv.jpg",
+   "imdb_id": "tt51547873",
+   "added_at": "2026-12-16",
+   "added_basis": "release_date",
+   "provider_id": 8,
+   "region": "NL",
+   "original_language": "en",
+   "countries": [
+    "GB"
+   ],
+   "is_animation": false,
+   "keywords": [
+    "new hampshire",
+    "courtroom",
+    "true crime",
+    "archive footage",
+    "murder trial",
+    "1990s",
+    "dark",
+    "riveting",
+    "media circus",
+    "pamela smart",
+    "a deadly affair: the pamela smart story",
+    "inquisitive"
+   ],
+   "score": 6.0,
+   "score_source": "imdb",
+   "score_votes": 1273,
+   "available": true
   }
  ]
 }
