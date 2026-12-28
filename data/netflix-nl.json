@@ -1,11 +1,91 @@
 {
  "version": 2,
- "generated_at": "2026-12-27T16:57:31+00:00",
+ "generated_at": "2026-12-28T20:47:46+00:00",
  "region": "NL",
  "provider_id": 8,
  "window_days": 7,
  "baseline_date": "2026-12-23",
  "items": [
+  {
+   "id": "movie:1843733",
+   "type": "documentaire",
+   "title": "The Trust",
+   "original_title": "The Trust",
+   "release_year": 2026,
+   "genres": [
+    "Documentaires"
+   ],
+   "overview": "Sir Idris Elba joins forces with His Majesty King Charles III to mark 50 years of The King’s Trust and reflect on how the charity is changing young lives in the United Kingdom and beyond, just as it once transformed his.",
+   "overview_language": "en",
+   "poster_path": "/bBRNwSaXHGV52oL0JmRvF7HIAQ8.jpg",
+   "imdb_id": "tt37379455",
+   "added_at": "2026-12-28",
+   "added_basis": "snapshot",
+   "provider_id": 8,
+   "region": "NL",
+   "original_language": "en",
+   "countries": [
+    "GB"
+   ],
+   "is_animation": false,
+   "keywords": [],
+   "score": 7.1,
+   "score_source": "imdb",
+   "score_votes": 92,
+   "available": true
+  },
+  {
+   "id": "movie:1071585",
+   "type": "film",
+   "title": "M3GAN 2.0",
+   "original_title": "M3GAN 2.0",
+   "release_year": 2025,
+   "genres": [
+    "Thriller",
+    "Sciencefiction"
+   ],
+   "overview": "Er zijn twee jaar verstreken sinds de vernietiging van M3GAN, het prototype van kunstmatige intelligentie dat uit de hand liep tijdens een bloedig en onberispelijk gechoreografeerd bloedbad. De maker Gemma, nu een gerenommeerd auteur, voert campagne voor de drastische regulering van AI door de overheid, terwijl Cady, haar 14-jarige nichtje, de adolescentie ingaat en in opstand komt tegen de al te strenge regels van haar tante. Buiten het medeweten van iedereen werd de geavanceerde techniek die voor M3GAN was ontwikkeld, echter gestolen en gekaapt om een militair wapen te maken dat bekend staat als AM3LIA.",
+   "overview_language": "nl",
+   "poster_path": "/4bOWjrQ3oFBRQGRLbxlG7M1EXWB.jpg",
+   "imdb_id": "tt26342662",
+   "added_at": "2026-12-28",
+   "added_basis": "snapshot",
+   "provider_id": 8,
+   "region": "NL",
+   "original_language": "en",
+   "countries": [
+    "US"
+   ],
+   "is_animation": false,
+   "keywords": [
+    "android",
+    "artificial intelligence (a.i.)",
+    "fight",
+    "killer robot",
+    "beheading",
+    "electromagnetic pulse",
+    "sequel",
+    "evil doll",
+    "wingsuit",
+    "robot",
+    "doll",
+    "spear throwing",
+    "synthetic human",
+    "robot fighting",
+    "exoskeleton",
+    "creepy doll",
+    "smart home",
+    "possessed doll",
+    "action",
+    "fbi operation",
+    "neural chip",
+    "android horror"
+   ],
+   "score": 6.0,
+   "score_source": "imdb",
+   "score_votes": 58327,
+   "available": true
+  },
   {
    "id": "movie:1827575",
    "type": "documentaire",
@@ -31,7 +111,7 @@
    "keywords": [],
    "score": 7.6,
    "score_source": "imdb",
-   "score_votes": 220,
+   "score_votes": 250,
    "available": true
   },
   {
