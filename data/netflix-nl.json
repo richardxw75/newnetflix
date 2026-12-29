@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-28T20:47:46+00:00",
+ "generated_at": "2026-12-29T17:56:32+00:00",
  "region": "NL",
  "provider_id": 8,
  "window_days": 7,
@@ -29,9 +29,9 @@
    ],
    "is_animation": false,
    "keywords": [],
-   "score": 7.1,
+   "score": 7.2,
    "score_source": "imdb",
-   "score_votes": 92,
+   "score_votes": 146,
    "available": true
   },
   {
@@ -83,7 +83,7 @@
    ],
    "score": 6.0,
    "score_source": "imdb",
-   "score_votes": 58327,
+   "score_votes": 58371,
    "available": true
   },
   {
