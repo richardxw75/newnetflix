@@ -1,16 +1,48 @@
 {
  "version": 2,
- "generated_at": "2026-12-29T17:56:32+00:00",
+ "generated_at": "2026-12-30T21:06:23+00:00",
  "region": "NL",
  "provider_id": 8,
  "window_days": 7,
  "baseline_date": "2026-12-23",
  "items": [
   {
+   "id": "movie:1766439",
+   "type": "documentaire",
+   "title": "Dolphins: My Close Encounters",
+   "original_title": "Dolphins: My Close Encounters",
+   "release_year": 2026,
+   "genres": [
+    "Documentaires"
+   ],
+   "overview": "Swiss marine biologist Angela Ziltener has been diving with wild dolphins in the Red Sea for over 15 years. What began as a scientific study evolved into a deeply personal journey. As she found herself becoming increasingly immersed in the world of dolphins, Angela was confronted with a more profound question: Who was actually observing whom here?",
+   "overview_language": "en",
+   "poster_path": "/xye1J91GtNmz7Rpzdizp5OeqRd9.jpg",
+   "imdb_id": "tt52718868",
+   "added_at": "2026-12-30",
+   "added_basis": "snapshot",
+   "provider_id": 8,
+   "region": "NL",
+   "original_language": "en",
+   "countries": [
+    "GB"
+   ],
+   "is_animation": false,
+   "keywords": [
+    "red sea",
+    "ocean",
+    "dolphin"
+   ],
+   "score": 7.8,
+   "score_source": "imdb",
+   "score_votes": 86,
+   "available": true
+  },
+  {
    "id": "movie:1843733",
    "type": "documentaire",
-   "title": "The Trust",
-   "original_title": "The Trust",
+   "title": "The King's Trust",
+   "original_title": "The King's Trust",
    "release_year": 2026,
    "genres": [
     "Documentaires"
@@ -29,9 +61,9 @@
    ],
    "is_animation": false,
    "keywords": [],
-   "score": 7.2,
+   "score": 7.0,
    "score_source": "imdb",
-   "score_votes": 146,
+   "score_votes": 194,
    "available": true
   },
   {
@@ -83,7 +115,7 @@
    ],
    "score": 6.0,
    "score_source": "imdb",
-   "score_votes": 58371,
+   "score_votes": 58411,
    "available": true
   },
   {
