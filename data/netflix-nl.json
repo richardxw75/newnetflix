@@ -1,22 +1,67 @@
 {
  "version": 2,
- "generated_at": "2026-12-30T21:06:23+00:00",
+ "generated_at": "2026-12-31T17:52:01+00:00",
  "region": "NL",
  "provider_id": 8,
  "window_days": 7,
  "baseline_date": "2026-12-23",
  "items": [
   {
+   "id": "movie:182560",
+   "type": "film",
+   "title": "Dark Places",
+   "original_title": "Dark Places",
+   "release_year": 2015,
+   "genres": [
+    "Thriller",
+    "Mysteries"
+   ],
+   "overview": "Libby Day is een vrouw die op 7-jarige leeftijd een bloedbad overleeft. Ze getuigt hierbij tegen haar broer die hun familie vermoord heeft. Vijfentwintig jaar later confronteert een groep die geobsedeerd is met het oplossen van beruchte misdrijven haar met vragen over de gruwelijke gebeurtenis.",
+   "overview_language": "nl",
+   "poster_path": "/acJXtT4ZX7nWIhOaCfSAGBxFw71.jpg",
+   "imdb_id": "tt2402101",
+   "added_at": "2026-12-31",
+   "added_basis": "snapshot",
+   "provider_id": 8,
+   "region": "NL",
+   "original_language": "en",
+   "countries": [
+    "FR",
+    "GB",
+    "US"
+   ],
+   "is_animation": false,
+   "keywords": [
+    "prison",
+    "sibling relationship",
+    "based on novel or book",
+    "pregnancy",
+    "satanism",
+    "witness",
+    "stripper",
+    "strip club",
+    "flashback",
+    "murder",
+    "slaughter",
+    "hired killer",
+    "murder of family"
+   ],
+   "score": 6.2,
+   "score_source": "imdb",
+   "score_votes": 50739,
+   "available": true
+  },
+  {
    "id": "movie:1766439",
    "type": "documentaire",
-   "title": "Dolphins: My Close Encounters",
+   "title": "Dolfijnen: Mijn persoonlijke ontmoetingen",
    "original_title": "Dolphins: My Close Encounters",
    "release_year": 2026,
    "genres": [
     "Documentaires"
    ],
-   "overview": "Swiss marine biologist Angela Ziltener has been diving with wild dolphins in the Red Sea for over 15 years. What began as a scientific study evolved into a deeply personal journey. As she found herself becoming increasingly immersed in the world of dolphins, Angela was confronted with a more profound question: Who was actually observing whom here?",
-   "overview_language": "en",
+   "overview": "De Zwitserse marien bioloog Angela Ziltener duikt al meer dan 15 jaar met wilde dolfijnen in de Rode Zee. Wat begon als een wetenschappelijk onderzoek, groeide uit tot een uiterst persoonlijke reis. Naarmate ze meer en meer opging in de wereld van de dolfijnen, werd Angela geconfronteerd met een diepgaandere vraag: wie observeerde hier eigenlijk wie?",
+   "overview_language": "nl",
    "poster_path": "/xye1J91GtNmz7Rpzdizp5OeqRd9.jpg",
    "imdb_id": "tt52718868",
    "added_at": "2026-12-30",
@@ -33,16 +78,16 @@
     "ocean",
     "dolphin"
    ],
-   "score": 7.8,
+   "score": 7.6,
    "score_source": "imdb",
-   "score_votes": 86,
+   "score_votes": 118,
    "available": true
   },
   {
    "id": "movie:1843733",
    "type": "documentaire",
-   "title": "The King's Trust",
-   "original_title": "The King's Trust",
+   "title": "The Trust",
+   "original_title": "The Trust",
    "release_year": 2026,
    "genres": [
     "Documentaires"
@@ -61,9 +106,9 @@
    ],
    "is_animation": false,
    "keywords": [],
-   "score": 7.0,
+   "score": 6.8,
    "score_source": "imdb",
-   "score_votes": 194,
+   "score_votes": 223,
    "available": true
   },
   {
@@ -115,7 +160,7 @@
    ],
    "score": 6.0,
    "score_source": "imdb",
-   "score_votes": 58411,
+   "score_votes": 58441,
    "available": true
   },
   {
