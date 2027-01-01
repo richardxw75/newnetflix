@@ -1,11 +1,161 @@
 {
  "version": 2,
- "generated_at": "2026-12-31T17:52:01+00:00",
+ "generated_at": "2027-01-01T18:10:16+00:00",
  "region": "NL",
  "provider_id": 8,
  "window_days": 7,
  "baseline_date": "2026-12-23",
  "items": [
+  {
+   "id": "movie:184323",
+   "type": "film",
+   "title": "Daglicht",
+   "original_title": "Daglicht",
+   "release_year": 2013,
+   "genres": [
+    "Thriller",
+    "Mysteries",
+    "Nederlands"
+   ],
+   "overview": "De ambitieuze advocate Iris moet schipperen tussen haar rol als alleenstaande moeder en meedogenloze strafpleiter in soms schemerige zaken. Als ze op het huis van haar moeder past, stuit ze op een duister familiegeheim.  Ze blijkt een oudere halfbroer te hebben waarvan het bestaan altijd zorgvuldig is verzwegen. De autistische Ray zit in een tbs-kliniek, veroordeeld voor de gruwelijke moord op zijn buurvrouw en diens dochtertje. Iris trekt zich het lot van haar halfbroer aan, ook omdat ze veel overeenkomsten tussen hem en haar zoontje Aron ziet. Ze probeert haar broer vrij te pleiten, maar in haar zoektocht naar de waarheid ontdekt ze nog veel gruwelijker geheimen...",
+   "overview_language": "nl",
+   "poster_path": "/ul5vlxW9ttytZLYKy35hpsPWi0u.jpg",
+   "imdb_id": "tt2359002",
+   "added_at": "2027-01-01",
+   "added_basis": "snapshot",
+   "provider_id": 8,
+   "region": "NL",
+   "original_language": "nl",
+   "countries": [
+    "NL"
+   ],
+   "is_animation": false,
+   "keywords": [
+    "autism",
+    "imprisonment",
+    "murder",
+    "family"
+   ],
+   "score": 7.0,
+   "score_source": "imdb",
+   "score_votes": 4528,
+   "available": true
+  },
+  {
+   "id": "movie:204082",
+   "type": "film",
+   "title": "Homefront",
+   "original_title": "Homefront",
+   "release_year": 2013,
+   "genres": [
+    "Thriller"
+   ],
+   "overview": "Phil Broker is een voormalig narcotica-agent, die samen met zijn familie naar een rustig stadje verhuist om aan zijn verleden te ontsnappen. Hij komt echter terecht in een plaats die overspoeld wordt door geweld, drugsdealers en een kwaadaardige methadon magnaat genaamd Gator.",
+   "overview_language": "nl",
+   "poster_path": "/v55tfjL3QGeabkXAMXPb4olwjL0.jpg",
+   "imdb_id": "tt2312718",
+   "added_at": "2027-01-01",
+   "added_basis": "snapshot",
+   "provider_id": 8,
+   "region": "NL",
+   "original_language": "en",
+   "countries": [
+    "US"
+   ],
+   "is_animation": false,
+   "keywords": [
+    "drug dealer",
+    "daughter",
+    "based on novel or book",
+    "police",
+    "parent child relationship",
+    "police operation",
+    "ex-cop",
+    "bayou",
+    "rural area",
+    "undercover cop",
+    "drug dealing",
+    "motorcycle gang",
+    "drugs",
+    "revenge motive",
+    "father and daughter"
+   ],
+   "score": 6.5,
+   "score_source": "imdb",
+   "score_votes": 146474,
+   "available": true
+  },
+  {
+   "id": "movie:324259",
+   "type": "film",
+   "title": "Prins",
+   "original_title": "Prins",
+   "release_year": 2015,
+   "genres": [
+    "Nederlands"
+   ],
+   "overview": "In Prins draait het om de 17-­jarige Ayoub (Ayoub Elasri), die tot over zijn oren verliefd is op Laura (Sigrid ten Napel). Helaas is Laura al bezet. Terwijl hij op verschillende manieren probeert haar hart te veroveren, komt hij Kalpa (Freddy Tratlehner) tegen, een zware crimineel met een paarse Lamborghini Diablo. Onder invloed van Kalpa begint Ayoubs wereld uit elkaar te vallen.",
+   "overview_language": "nl",
+   "poster_path": "/fOdwdfuUYylbBrJXSOrcghZgM5r.jpg",
+   "imdb_id": "tt4161932",
+   "added_at": "2027-01-01",
+   "added_basis": "snapshot",
+   "provider_id": 8,
+   "region": "NL",
+   "original_language": "nl",
+   "countries": [
+    "NL"
+   ],
+   "is_animation": false,
+   "keywords": [
+    "coming of age",
+    "youth gang",
+    "street life"
+   ],
+   "score": 6.4,
+   "score_source": "imdb",
+   "score_votes": 1500,
+   "available": true
+  },
+  {
+   "id": "movie:291276",
+   "type": "film",
+   "title": "Unlocked",
+   "original_title": "Unlocked",
+   "release_year": 2017,
+   "genres": [
+    "Thriller"
+   ],
+   "overview": "Het verhaal gaat over een CIA-agente, die zonder het te weten informatie verschaft aan terroristen. Vervolgens moet ze in een race tegen de klok een chemische aanval op Londen zien te voorkomen.",
+   "overview_language": "nl",
+   "poster_path": "/fBDLdEraxCBKGmOPb6pJPYiDQh1.jpg",
+   "imdb_id": "tt1734493",
+   "added_at": "2027-01-01",
+   "added_basis": "snapshot",
+   "provider_id": 8,
+   "region": "NL",
+   "original_language": "en",
+   "countries": [
+    "CH",
+    "CZ",
+    "GB",
+    "US"
+   ],
+   "is_animation": false,
+   "keywords": [
+    "london, england",
+    "central intelligence agency (cia)",
+    "biohazard",
+    "agent",
+    "mi5",
+    "bio terrorism",
+    "terrorist threat"
+   ],
+   "score": 6.3,
+   "score_source": "imdb",
+   "score_votes": 41892,
+   "available": true
+  },
   {
    "id": "movie:182560",
    "type": "film",
@@ -48,7 +198,7 @@
    ],
    "score": 6.2,
    "score_source": "imdb",
-   "score_votes": 50739,
+   "score_votes": 50741,
    "available": true
   },
   {
@@ -78,9 +228,9 @@
     "ocean",
     "dolphin"
    ],
-   "score": 7.6,
+   "score": 7.4,
    "score_source": "imdb",
-   "score_votes": 118,
+   "score_votes": 187,
    "available": true
   },
   {
@@ -106,9 +256,9 @@
    ],
    "is_animation": false,
    "keywords": [],
-   "score": 6.8,
+   "score": 6.9,
    "score_source": "imdb",
-   "score_votes": 223,
+   "score_votes": 247,
    "available": true
   },
   {
@@ -160,7 +310,7 @@
    ],
    "score": 6.0,
    "score_source": "imdb",
-   "score_votes": 58441,
+   "score_votes": 58487,
    "available": true
   },
   {
